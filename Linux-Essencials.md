@@ -53,7 +53,18 @@ Atualmente, devido ao seu kernel robusto, bem como disseminação do Linux como 
 
 Um dos primeiros comandos a lidar com o hardware é o Lspci. O comando lspci poderá ser útil para identificar o fabricante e o modelo de dispositivos PCI. O comando lspci vai trazer todos os modelos, fabricantes e informações sobre o Hardware. 
 
- 
+Módulos do Kernel são pedaços de software que podem ser incorporados ao sistema operacional especificamente no "espaço do kernel". O "espaço do kernel" é uma abstração para dizer que é uma parte do programa do sistema operação ao qual o usuário e programas não tem acesso direto. É o próprio espaço de memória que o Kernel reservou para ele de forma isolada do usuário e dos outros programas. Esses pedaços de software podem ser compilados diretamente no Kernel ou spodem ser compilados como "Módulos" que podem ser carregadfos sob demanda. Tenha em mente que: um módulo do quernel precisa ser compilado para aquele kernel específico. Qualquer alteração em versão do kernel precisam ser compilados também os módulos. 
+
+Esses pedaços de software podem ser compilados diretamente no Kernel ou podem ser compilados como "Módulos" que podem ser carregados sob demana. Tenha em mente que: um módulo do kernel precisa ser compilado para aquele kernel específico. Qualquer alteração em versão do kernel precisam ser compilados também os módulos. Para que este faça parte do kernel do sistema operacional ou podem ser compilados de forma separada, como pedaços que podem ser carregados sob demanda. Ou sob demanda podem ser carregados para que possam habilitar uma determinada função. Toda vez que instala um kernel novo instala os modulos para aquela versão. Vamos supor que se tem uma placa VGA para jogos, você baixou o código fonte e trocou a versão do kernel do linux, e preciso neste caso compilar este módulo desta placa VGA. Os módulos sempre acompnham o kernel, todas as vezes que se muda o kernel muda-se também os modulos. 
+
+Geralmente os módulos habilitam alguma nova funcionalidade, como por exemplo:
+
+Um "driver " de algum hardware como uma placa SCSI, ou placa de vídeo. 
+
+
+
+
+
  
 
 
