@@ -55,11 +55,65 @@ Um dos primeiros comandos a lidar com o hardware é o Lspci. O comando lspci pod
 
 Módulos do Kernel são pedaços de software que podem ser incorporados ao sistema operacional especificamente no "espaço do kernel". O "espaço do kernel" é uma abstração para dizer que é uma parte do programa do sistema operação ao qual o usuário e programas não tem acesso direto. É o próprio espaço de memória que o Kernel reservou para ele de forma isolada do usuário e dos outros programas. Esses pedaços de software podem ser compilados diretamente no Kernel ou spodem ser compilados como "Módulos" que podem ser carregadfos sob demanda. Tenha em mente que: um módulo do quernel precisa ser compilado para aquele kernel específico. Qualquer alteração em versão do kernel precisam ser compilados também os módulos. 
 
-Esses pedaços de software podem ser compilados diretamente no Kernel ou podem ser compilados como "Módulos" que podem ser carregados sob demana. Tenha em mente que: um módulo do kernel precisa ser compilado para aquele kernel específico. Qualquer alteração em versão do kernel precisam ser compilados também os módulos. Para que este faça parte do kernel do sistema operacional ou podem ser compilados de forma separada, como pedaços que podem ser carregados sob demanda. Ou sob demanda podem ser carregados para que possam habilitar uma determinada função. Toda vez que instala um kernel novo instala os modulos para aquela versão. Vamos supor que se tem uma placa VGA para jogos, você baixou o código fonte e trocou a versão do kernel do linux, e preciso neste caso compilar este módulo desta placa VGA. Os módulos sempre acompnham o kernel, todas as vezes que se muda o kernel muda-se também os modulos. 
+Esses pedaços de software podem ser compilados diretamente no Kernel ou podem ser compilados como "Módulos" que podem ser carregados sob demanda. Tenha em mente que: um módulo do kernel precisa ser compilado para aquele kernel específico. Qualquer alteração em versão do kernel precisam ser compilados também os módulos. Para que este faça parte do kernel do sistema operacional ou podem ser compilados de forma separada, como pedaços que podem ser carregados sob demanda. Ou sob demanda podem ser carregados para que possam habilitar uma determinada função. Toda vez que instala um kernel novo instala os modulos para aquela versão. Vamos supor que se tem uma placa VGA para jogos, você baixou o código fonte e trocou a versão do kernel do linux, e preciso neste caso compilar este módulo desta placa VGA. Os módulos sempre acompnham o kernel, todas as vezes que se muda o kernel muda-se também os modulos. 
 
 Geralmente os módulos habilitam alguma nova funcionalidade, como por exemplo:
 
 Um "driver " de algum hardware como uma placa SCSI, ou placa de vídeo. 
+Um sistema de arquivos como o NTFS do Windows, ou FAT;
+Módulo para gerenciamenteo de máquina virtual, como KVM.
+Módulo de criptografia para discos.
+Módulo de Firewall, como IP tables.
+
+Listando Módulos
+
+O comando lsmod pode ser usado para listar os módulos que estão carregados na memória.
+O comando modinfo pode ser usado para obter informações sobre um determinado módulo.
+
+Carregando um módulo - O comando insmod pode ser usado para carregar um módulo.
+
+# insmod nome-do-arquivo-módulo
+
+No entando, este comando não é muito usado, pois não resolve as dependências (outros softwares que podem ser necessários).
+Este comando somente serve para a prova, pois na prática não é muito utilizado. Este comando não resolve as dependências.
+
+Modprobe
+
+O comando modprobe pode ser usado para carregar um módulo. Se você carregar um módulo manualmente, a cada boot ele precisa ser carregado novamente. 
+
+RMMod
+O comando rmmod pode ser usado para descarregar um módulo. Tirar ele da memória e desabilitar alguma determinada funcionalidade. Seu uso e simples: rmmod nome_do_modulo.
+
+Vamos ver na prática como trabalhar com módulos:
+
+Em primeiro lugar precisamos saber qual o kernel estamos trabalhando. Utilizamos o comando: 
+
+ uname -a 
+
+Depois vou no diretório modules, e para isso eu dou o comando:
+
+cd /lib/modules
+
+com isto vai mostrar os kernel que existem e eu entro no kernel que esta sendo utilizado, e ao entrar dou um ls. E ao entrar no kernel eu posso ver os módulos. 
+
+Módulo no Boot
+
+Cada distribuição Linux pode implementar sua forma de carregar módulos no boot. No Ubuntu/Debian geralmente você pode colocar o nome do módulo no arquivo:
+
+/etc/modules
+
+Módulo no Boot
+
+No RedHat/CentOS/Fedora geralmente você pode criar um script com qualquer nome, terminado .modules no diretório:
+
+/etc/sysconfig/modules
+
+Ex:
+
+/etc/sysconfig/modules/vfat.modules
+
+
+
 
 
 
