@@ -51,8 +51,8 @@ O 0 é utilizado para desligar o sistema. No nível 1 temos os multiusuário.
 
 No sistem 5 o administrador do sistema pode a qualquer momento alterar o nível de execução através do comando init seguido do número do runlevel desejado.
 
-# init 5
-# telinit 6
+init 5
+telinit 6
 
 O comando telinit é um link para o init. Os dois são idênticos.
 
