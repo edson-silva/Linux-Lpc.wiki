@@ -31,6 +31,77 @@ Para inicializar volumes físicos de discos inteiros o comando é:
 
 # pvcreate /dev/sdc -> physical volume "/dev/sdc" sucessfully created
 
+Criando um volume group
+
+Depois de inicializadas, é preciso criar um grupo de voulme com os discos com o comando vgcreate:
+
+#vgcreate meuvolume /dev/sdb /dev/sdc
+
+Volume group "meuvolume" sucessfully created
+
+
+3. Ativando um volume group:
+
+Após criar o volume group, é necessário ativá-lo com o comando vgchange:
+
+#vgchange -a -y meuvolume
+O logical volume(s) in volume group "meuvolume" now active
+
+Após o reboot do sistema é necessário ativar o volume group novamente.
+
+
+Depois de criar o volume group que congega os volumes físicos, está na hora de criar os volumes lógicos:
+
+O comando lvcreate cria volumes lógicos. Vamos criar um volume lógico de 1GB chamado logico1 no volume meu volume:
+
+# lvcreate -L 1000 -n logico1 meuvolume
+
+logical volume "logico'" created
+
+
+Uma vez criado o volume lógico você tem que ativá-lo. 
+
+Ativando o volume lógico:
+
+O comando lvchange ativa / desativa o volume lógico para uso:
+
+Ativar:
+
+# lvchange -a y /dev/meuvolume/logico1
+
+
+Agora que o volume lógico esta criado ele se comporta igual qualquer tipo de partição que você conheça.
+
+Agora você terá que formatar este volume lógico:
+
+Qualquer sistema de arquivos pode ser usado para formatar o volume lógico:
+
+#mkfs.ext4 /dev/meuvolume/logico1
+
+filesystem label=
+OS type: Linux
+(...)
+Writing superblocks and fylesistem
+accounting information: done
+
+7. Montando
+
+Depois de formatar o volume lógico, é necessário monta-lo.
+
+# mount /dev/meuvolume/logico1 /dados
+
+Após esses dados o volume lógico estará pronto para uso.
+
+Como exemplo, podemos verificar com o comando:
+
+# cat /proc/partitions
+
+# pvcreate /dev/sdb
+
+
+Eu posso ter varios volumes lógicos dentro do meu volume físico.
+
+
 
 
 
