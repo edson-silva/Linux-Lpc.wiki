@@ -46,7 +46,48 @@ São unidades de execução, que podem executar um ou mais serviços.
 
 #systemctl status  -> vai trazer todos os sistemas ou serviços em execução. 
 
-# systemctl stop crond.service  -> este comando vai parar o serviço. 
+#systemctl status crond.service
+
+
+
+# systemctl stop crond.service  -> este comando vai parar o serviço de cron. 
+
+
+# cd /usr/lib/systemd   -> Neste diretório ficam os principais serviços instalados no sistema. Provenientes dos pacotes e das instalações. Não deve-se mexer aqui.
+
+#systemctl enable crond.service
+
+systemctl disable crond.service
+
+
+Upstart
+
+O fundionamento do Upstart é muito parecido com o systemV. Nenhuma distribuição utiliza o Upstart.
+
+
+Comandos do Upstart
+
+Para iniciar um serviço:
+# start serviço
+# inictl start serviço
+
+Para parar o serviço:
+#stop serviço
+#initctl stop serviço
+
+
+Para ver o status do serviço:
+# status serviço
+# init status serviço
+
+Para alterar o runlevel em execução, o comando é o mesmo do systemv:
+
+# telinit 3
+
+O mesmo vale para os comando reboot e shutdown
+
+
+
 
 
 
