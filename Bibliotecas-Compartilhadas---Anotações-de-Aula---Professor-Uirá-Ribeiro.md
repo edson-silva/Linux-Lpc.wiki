@@ -36,6 +36,12 @@ O comando ldd possibilita checar as bibliotecas compartilhadas.
 Estas bibliotecas compartilhadas funcionam como um arcabouço de funções ou pedaços de executáveis. Estas bibliotecas funcionam como um arcabouço de funções. Estes executáveis são amarrados nestas bibliotecas para que no momento que precisem ser executados. 
 
 
+Neste tópico foi trabalhado>
 
+O que são bibliotecas compartilhadas.
+Tipos de link de bibliotecas
+Ld.so.cache
+Ldconfig
+ldd
 
 
